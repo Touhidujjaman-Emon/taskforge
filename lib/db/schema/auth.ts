@@ -7,6 +7,7 @@ import {
   integer,
 } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
+import { memberships } from "./orgs";
 
 export const users = pgTable("users", {
   id: text("id")
@@ -69,5 +70,5 @@ export const verificationTokens = pgTable(
 export const usersRelations = relations(users, ({ many }) => ({
   accounts: many(accounts),
   sessions: many(sessions),
-  memberships: many(memberships), // from orgs.ts — cross-file relation
+  memberships: many(memberships),
 }));
