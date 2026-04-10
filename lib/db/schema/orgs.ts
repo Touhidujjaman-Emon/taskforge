@@ -1,6 +1,8 @@
 import { pgTable, text, timestamp, pgEnum, index } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 import { users } from "./auth";
+import { projects } from "./projects";
+import { subscriptions } from "./billing";
 
 export const membershipRoleEnum = pgEnum("membership_role", [
   "owner",
